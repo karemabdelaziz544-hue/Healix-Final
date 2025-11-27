@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Check, MessageCircle, Star } from 'lucide-react';
+import { Check, MessageCircle, Star, Zap } from 'lucide-react';
 import Button from './Button';
 
 const Pricing: React.FC = () => {
@@ -16,58 +16,47 @@ const Pricing: React.FC = () => {
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">باقات الاشتراك</h2>
           <p className="text-sage/80 text-lg font-medium max-w-2xl mx-auto">
-            استثمر في صحتك مع خطط مدروسة طبياً تناسب احتياجاتك وميزانيتك.
+            اختر الباقة المناسبة لهدفك، وابدأ رحلتك بإشراف طبي كامل.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-8 items-center max-w-6xl mx-auto">
-          {/* Silver Plan - Start */}
+        {/* Grid changed to 2 columns for Standard vs Pro */}
+        <div className="grid md:grid-cols-2 gap-8 items-center max-w-4xl mx-auto">
+          
+          {/* Standard Plan */}
           <PricingCard
-            title="باقة البداية"
+            title="الباقة الأساسية (Standard)"
             price="٥٠٠"
             period="ج.م / شهرياً"
             features={[
-              "تقييم طبي شامل للتاريخ المرضي",
-              "نظام غذائي واحد مخصص لك",
-              "متابعة أسبوعية عبر واتساب",
-              "تحليل مكونات الجسم"
+              "نظام غذائي مخصص لمدة شهر",
+              "إشراف طبي متخصص (حسب الحالة)",
+              "متابعة يومية (٨ ساعات/يوم)",
+              "تعديل النظام مرة واحدة عند الحاجة",
+              "تحليل التاريخ الطبي"
             ]}
-            message="مرحباً، أرغب في الاشتراك في باقة البداية (الفضية)"
+            message="مرحباً، أرغب في الاشتراك في الباقة الأساسية (Standard) - 500ج"
             delay={0.1}
           />
 
-          {/* Gold Plan - Transformation (Highlighted) */}
+          {/* Pro Plan */}
           <PricingCard
-            title="باقة التحول"
-            price="١٢٠٠"
-            period="ج.م / ٣ شهور"
+            title="باقة المحترفين (Pro)"
+            price="٧٥٠"
+            period="ج.م / شهرياً"
             isPopular
             features={[
-              "كل مميزات باقة البداية",
-              "متابعة يومية مباشرة مع الطبيب",
-              "خطة تمارين رياضية منزلية/جيم",
-              "دليل المكملات الغذائية المناسب لك",
-              "تعديل النظام عند ثبات الوزن"
+              "نظامين غذائيين (تجديد كل أسبوعين)",
+              "إشراف طبي متخصص ودقيق",
+              "متابعة مكثفة (١٦ ساعة/يوم)",
+              "٢ ميتينج زووم مع دكتور التغذية",
+              "دعوات حصرية للإيفنتات (أونلاين/أوفلاين)",
+              "أولوية في الرد وتعديل الخطط"
             ]}
-            message="مرحباً، أرغب في الاشتراك في باقة التحول (الذهبية)"
+            message="مرحباً، أرغب في الاشتراك في باقة المحترفين (Pro) - 750ج"
             delay={0.2}
           />
 
-           {/* Platinum Plan - Intensive */}
-           <PricingCard
-            title="العناية المكثفة"
-            price="٢٥٠٠"
-            period="ج.م / ٣ شهور"
-            features={[
-              "كل مميزات باقة التحول",
-              "مكالمة فيديو مع الطبيب (كل أسبوعين)",
-              "أولوية قصوى في الرد (VIP)",
-              "تحليل دقيق للفحوصات المعملية",
-              "تثبيت الوزن بعد الوصول للهدف"
-            ]}
-            message="مرحباً، أرغب في الاشتراك في باقة العناية المكثفة (البلاتينية)"
-            delay={0.3}
-          />
         </div>
       </div>
     </section>
@@ -85,9 +74,12 @@ interface PricingCardProps {
 }
 
 const PricingCard: React.FC<PricingCardProps> = ({ title, price, period, features, isPopular, message, delay }) => {
+  // تذكر استبدال الرقم برقم الواتساب الحقيقي الخاص بالشركة
+  const phoneNumber = "123456789"; 
+
   const handleSubscribe = () => {
     const encodedMessage = encodeURIComponent(message);
-    window.open(`https://wa.me/123456789?text=${encodedMessage}`, '_blank');
+    window.open(`https://wa.me/${phoneNumber}?text=${encodedMessage}`, '_blank');
   };
 
   return (
@@ -99,8 +91,8 @@ const PricingCard: React.FC<PricingCardProps> = ({ title, price, period, feature
       whileHover={{ y: -10 }}
       className={`relative flex flex-col p-8 rounded-3xl transition-all duration-300
         ${isPopular 
-          ? 'bg-cream text-forest shadow-[0_0_40px_rgba(249,115,22,0.3)] border-4 border-orange md:scale-110 z-10 h-auto md:min-h-[600px]' 
-          : 'bg-white/5 backdrop-blur-sm text-cream border border-white/10 hover:bg-white/10 h-auto md:min-h-[500px]'}
+          ? 'bg-cream text-forest shadow-[0_0_40px_rgba(249,115,22,0.3)] border-4 border-orange md:scale-105 z-10' 
+          : 'bg-white/5 backdrop-blur-sm text-cream border border-white/10 hover:bg-white/10'}
       `}
     >
       {isPopular && (
@@ -136,7 +128,7 @@ const PricingCard: React.FC<PricingCardProps> = ({ title, price, period, feature
         onClick={handleSubscribe}
       >
         <MessageCircle size={18} />
-        {isPopular ? 'اشترك في الباقة الذهبية' : 'اشترك الآن'}
+        {isPopular ? 'اشترك في باقة المحترفين' : 'اشترك في الباقة الأساسية'}
       </Button>
     </motion.div>
   );
